@@ -35,8 +35,8 @@ Gerçek bilgi geldikçe `[KÖŞELİ PARANTEZ]` içindekiler değiştirilecek (ik
 ## Production does not depend on a local machine
 
 The founder's rule for every Luvita repository (2026-12-12): production is as independent of any
-local environment as it can be. It is the Twelve-Factor App approach (dev/prod parity, settings in
-the environment) plus infrastructure as code.
+local environment as it can be. It is the Twelve-Factor App approach (all twelve factors, listed
+at the end of this section) plus infrastructure as code.
 
 Apply each point where it fits this repository. A static site, a library or an app that runs on
 the user's own device has no live server, but its build and release still come from CI. Where a
@@ -62,6 +62,32 @@ states today's setup: work towards the goal and don't break today's setup.
 - A pull request that adds a step only one machine can do (a deploy or release by hand, a setting
   or secret in a local file, a path on one machine, a scheduled job on the Mac) says why in its
   body. The review treats a missing reason as a finding.
+
+### The twelve factors here
+
+All twelve Twelve-Factor rules, one line each for this repository. Where a line above already
+says it, the list points there. This is a plain HTML/CSS site on GitHub Pages with no build and
+no live server, so several factors say what holds instead.
+
+1. **Codebase:** this repository is the one codebase of the site, and GitHub Pages publishes it
+   from the root of `main`. Code from another repository is moved here, never copied by hand.
+2. **Dependencies:** not a build here: plain HTML and CSS with no packages, fonts or CDN (Hard
+   rules); the CI check needs only Python 3 on the runner.
+3. **Config:** the site needs no settings or secrets; the custom domain will be the `CNAME` file
+   and the Pages setting (`README.md`), never a file on one machine (above).
+4. **Backing services:** not a server here: the site makes no external request (Hard rules).
+5. **Build, release, run:** a merge to `main` is the release, and GitHub Pages serves exactly that
+   commit (above). Nothing is changed by hand on the live site.
+6. **Processes:** not a server here: the site is static files and keeps no state.
+7. **Port binding:** not a server here: GitHub Pages serves the files.
+8. **Concurrency:** not a server here: GitHub Pages carries the load.
+9. **Disposability:** not a server here: any deploy can be replaced by the next commit on `main`.
+10. **Dev/prod parity:** a local look opens the same files that Pages serves; all links are
+    relative so the site works under both addresses (Hard rules, above).
+11. **Logs:** not a server here: the site writes no logs and runs no analytics (Hard rules).
+12. **Admin processes:** one-off and repeated tasks (the brand and claim check in `ci.yml`, the
+    domain steps in `README.md`) run from this repository through CI or written steps, never by
+    hand from memory.
 
 ## Conventions
 
